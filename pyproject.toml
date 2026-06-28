@@ -1,6 +1,6 @@
 [project]
 name = "personal-utilities"
-version = "0.1.0"
+version = "1.0.0"
 description = "A small CLI package for automating common tasks and utilities in one place"
 authors = [
     {name = "will-gaines"}

@@ -20,10 +20,18 @@ jobs:
     name: Release new version
     runs-on: ubuntu-latest
     steps:
+      - name: Generate release app token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.RELEASE_BOT_APP_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_APP_KEY }}
+
       - name: Checkout Repo
         uses: actions/checkout@v3
         with:
-          persist-credentials: false
+          token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: true
 
       - name: Setup NodeJS
         uses: actions/setup-node@v3
@@ -47,7 +55,7 @@ jobs:
         id: release
         uses: cycjimmy/semantic-release-action@v3
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
           extra_plugins: |
             @semantic-release/changelog
